@@ -197,7 +197,7 @@ def main():
     api("PATCH", "/git/refs/heads/" + BRANCH,
         {"sha": new_commit["sha"], "force": False})
     print("Updated refs/heads/%s -> %s" % (BRANCH, new_commit["sha"][:8]), flush=True)
-    print("Done. https://scumicrowave.github.io/homepage/ will refresh shortly.",
+    print("Done. https://scumicrowave.github.io/ will refresh shortly.",
           flush=True)
 
 

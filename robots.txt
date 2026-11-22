@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://scumicrowave.github.io/homepage/sitemap.xml
+Sitemap: https://scumicrowave.github.io/sitemap.xml

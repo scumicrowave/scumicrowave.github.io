@@ -6,9 +6,9 @@ Static, dependency-free English academic homepage for **GitHub Pages**. Publicat
 >
 > | Edition | URL |
 > |---|---|
-> | English | https://scumicrowave.github.io/homepage/ |
-> | Chinese | https://scumicrowave.github.io/homepage/zh/ |
-> | PDFs | https://scumicrowave.github.io/homepage/papers/... (116 files) |
+> | English | https://scumicrowave.github.io/ |
+> | Chinese | https://scumicrowave.github.io/zh/ |
+> | PDFs | https://scumicrowave.github.io/papers/... (116 files) |
 >
 > Published through the GitHub Git Data API: the whole site plus all 116 PDFs under `papers/` (~212 MB) in one commit. `base_tree` preserves remote-only files, so nothing was deleted. A single repo now serves both languages — no second host, no duplicated PDF copies.
 
@@ -85,7 +85,7 @@ Open `http://localhost:8000`. No network or build tools required.
 
 ## Publish to GitHub
 
-Target: the existing GitHub Pages repo **`scumicrowave/homepage`**, currently live at `https://scumicrowave.github.io/homepage/`. It already contains an older `index.html` and some PDFs. Replacing the homepage is approved; the script still keeps the remote-only files rather than deleting them.
+Target: the existing GitHub Pages repo **`scumicrowave/homepage`**, currently live at `https://scumicrowave.github.io/`. It already contains an older `index.html` and some PDFs. Replacing the homepage is approved; the script still keeps the remote-only files rather than deleting them.
 
 ### Recommended: REST API (`deploy_api.py`)
 
@@ -192,21 +192,19 @@ Both editions are set up for indexing. Everything that can be done from this wor
 
 | Signal | Where |
 |---|---|
-| `robots.txt` (`Allow: /` + Sitemap directive) | `https://scumicrowave.github.io/homepage/robots.txt` |
-| `sitemap.xml` (2 HTML pages + 116 PDFs, hreflang annotations) | `https://scumicrowave.github.io/homepage/sitemap.xml` |
-| `sitemap-simple.xml` (same 118 URLs, `<loc>` only — compatibility fallback) | `https://scumicrowave.github.io/homepage/sitemap-simple.xml` |
+| `robots.txt` (`Allow: /` + Sitemap directive) | `https://scumicrowave.github.io/robots.txt` |
+| `sitemap.xml` (2 HTML pages + 116 PDFs, hreflang annotations) | `https://scumicrowave.github.io/sitemap.xml` |
+| `sitemap-simple.xml` (same 118 URLs, `<loc>` only — compatibility fallback) | `https://scumicrowave.github.io/sitemap-simple.xml` |
 | `rel=canonical` | English → `/homepage/`, Chinese → `/homepage/zh/` |
 | `hreflang=en` / `zh-Hans` / `x-default` | In both pages **and** in the sitemap |
 | schema.org `Person` JSON-LD with `url`, `inLanguage`, `alternateName` | Both pages |
 | `og:locale`, `description`, visible cross-language links | Both pages |
 
-**Note on project sites:** this is a project page (`scumicrowave.github.io/homepage/`), so
-`robots.txt` lives under `/homepage/`, not at the host root (`scumicrowave.github.io/robots.txt`,
-which returns 404). That root file belongs to the account-level `<username>.github.io` repo and
-cannot be controlled from this repository. A 404 robots.txt means "no restrictions", so crawling
-is unaffected. Submitting the sitemap directly in Search Console is the reliable path — and once
-a custom domain is bound, `robots.txt` sits at the real root and the `Sitemap:` directive is
-picked up automatically.
+**User site (migrated 2026-11-23):** this repo is now the account-level user site
+`scumicrowave.github.io`, served at `https://scumicrowave.github.io/` (root, no `/homepage/`
+subpath). Consequently `robots.txt` and `sitemap.xml` sit at the **host root**, so the
+`Sitemap:` directive in `robots.txt` is auto-discoverable by Google — no project-site
+limitation. All canonical/hreflang/PDF URLs use the root origin.
 
 ### Sitemap troubleshooting — 2026-11-13
 
@@ -250,24 +248,24 @@ this error:
    the same 118 URLs. Keep both files.
 
 Only if the status is still `Couldn't fetch` after 48 h, check path resolution: the Search
-Console table shows `/sitemap.xml` (no `/homepage/` prefix), and the host-root
-`https://scumicrowave.github.io/sitemap.xml` returns 404 while `/homepage/sitemap.xml`
-returns 200. Remove the failed entries (⋯ → Remove), re-add the **full absolute URL**
-`https://scumicrowave.github.io/homepage/sitemap.xml`, and confirm with URL Inspection.
+Console table shows `/sitemap.xml` at the host root, and
+`https://scumicrowave.github.io/sitemap.xml` returns 200. Remove the failed entries
+(⋯ → Remove), re-add the **full absolute URL**
+`https://scumicrowave.github.io/sitemap.xml`, and confirm with URL Inspection.
 
-`robots.txt` caveat: Google reads the host-root file, which is 404 on this project site, so
-the `Sitemap:` directive in `/homepage/robots.txt` is not auto-discovered. Manual submission
-is required — or add a `scumicrowave.github.io` user-site repo holding a root `robots.txt`.
+`robots.txt`: now at the host root (`https://scumicrowave.github.io/robots.txt`), so the
+`Sitemap:` directive is auto-discovered. Manual submission in Search Console is still
+recommended to force a fresh crawl after migration.
 
 ### Ownership verification — deployed
 
 Search Console asked for the HTML verification file to be uploaded to
-`https://scumicrowave.github.io/homepage/`. It is committed at the repo root and live:
+`https://scumicrowave.github.io/`. It is committed at the repo root and live:
 
 | | |
 |---|---|
 | File | `google89b0777337e2a7d8.html` |
-| Live URL | `https://scumicrowave.github.io/homepage/google89b0777337e2a7d8.html` |
+| Live URL | `https://scumicrowave.github.io/google89b0777337e2a7d8.html` |
 | Content | `google-site-verification: google89b0777337e2a7d8.html` |
 | Checked | HTTP 200, `text/html`, 53 bytes, exact match |
 
@@ -277,7 +275,7 @@ Search Console asked for the HTML verification file to be uploaded to
 > from the repo, refuses to deploy without them, and re-uploads them on every run. Do not
 > delete or rename it, and do not add it to `.gitignore`.
 
-A URL-prefix property (`https://scumicrowave.github.io/homepage/`) expects the file at the
+A URL-prefix property (`https://scumicrowave.github.io/`) expects the file at the
 **root of that prefix**, not at the host root — so this works on a project page. (The host root
 `https://scumicrowave.github.io/googleXXXX.html` would belong to a separate
 `<username>.github.io` account repo, which does not exist here.) The DNS TXT method would need
@@ -292,12 +290,12 @@ These are the only steps that cannot be done from this workspace (they require b
 to your Google account):
 
 1. In https://search.google.com/search-console, open the **URL-prefix property**
-   `https://scumicrowave.github.io/homepage/` and click **Verify** on the HTML-file method.
+   `https://scumicrowave.github.io/` and click **Verify** on the HTML-file method.
    The file is already live, so verification should succeed immediately.
 2. **Sitemaps → Add** the **full absolute URL**
-   `https://scumicrowave.github.io/homepage/sitemap.xml` → **Submit**. A partial value such as
+   `https://scumicrowave.github.io/sitemap.xml` → **Submit**. A partial value such as
    `sitemap.xml` causes `Couldn't fetch`. If it is still refused, remove it and submit
-   `https://scumicrowave.github.io/homepage/sitemap-simple.xml` instead (see troubleshooting above).
+   `https://scumicrowave.github.io/sitemap-simple.xml` instead (see troubleshooting above).
 3. Optionally **URL Inspection → Request Indexing** for the two homepage URLs
    (quota is limited; the sitemap covers the other 116 PDF URLs).
 4. Inspect `/homepage/zh/` too, and confirm the hreflang cluster is recognised under

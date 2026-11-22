@@ -25,12 +25,14 @@ DATA = json.loads((ROOT / "publications.json").read_text(encoding="utf-8"))
 PROFILE = DATA["profile"]
 PAPERS = DATA["publications"]
 DRIVE = PROFILE["drive_folder"]
-PDF_BASE = "https://scumicrowave.github.io/homepage/"
 # Canonical origin for SEO. bind_domain.py rewrites profile.site_url, so canonical tags,
 # hreflang alternates, og:url and sitemap.xml all follow a future custom domain.
 SITE_URL = PROFILE["site_url"].rstrip("/") + "/"
 EN_URL = SITE_URL
 ZH_URL = SITE_URL + "zh/"
+# PDF links resolve against the same origin as the site (user-site root after
+# the scumicrowave.github.io rename); no hardcoded project-site subpath.
+PDF_BASE = SITE_URL
 
 # Circular portrait shown at the top-left of both language editions.
 # build.py already falls back to initials if the file is not present.

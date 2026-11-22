@@ -63,4 +63,4 @@ fi
 git push -u origin "$BRANCH"
 
 git remote set-url origin "https://github.com/${REPO}.git"
-echo "Done. https://scumicrowave.github.io/homepage/ will refresh in a minute or two."
+echo "Done. https://scumicrowave.github.io/ will refresh in a minute or two."
