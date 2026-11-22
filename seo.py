@@ -29,11 +29,12 @@ ZH_URL = SITE + "zh/"
 
 # <lastmod> for every URL. There are no per-paper modification dates in the
 # data, so use the most recent mtime of the files whose changes actually mean
-# "the site content changed". This stays stable across no-op re-runs and bumps
-# automatically the next time content is rebuilt. Fall back to today.
+# "the site changed". seo.py itself is included so that regenerating / redeploying
+# the sitemap (a real update action) bumps lastmod to that day, while a pure no-op
+# re-run with no file changes leaves it unchanged. Fall back to today.
 try:
     _content = [ROOT / f for f in ("index.html", "zh/index.html",
-                                   "publications.json", "build.py")]
+                                   "publications.json", "build.py", "seo.py")]
     LASTMOD = datetime.fromtimestamp(
         max(p.stat().st_mtime for p in _content if p.exists())
     ).strftime("%Y-%m-%d")
