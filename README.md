@@ -85,7 +85,7 @@ Open `http://localhost:8000`. No network or build tools required.
 
 ## Publish to GitHub
 
-Target: the existing GitHub Pages repo **`scumicrowave/homepage`**, currently live at `https://scumicrowave.github.io/`. It already contains an older `index.html` and some PDFs. Replacing the homepage is approved; the script still keeps the remote-only files rather than deleting them.
+Target: the GitHub Pages **user-site repo `scumicrowave/scumicrowave.github.io`**, live at `https://scumicrowave.github.io/` (renamed from `homepage` on 2026-11-23). It already contains an older `index.html` and some PDFs. Replacing the homepage is approved; the script still keeps the remote-only files rather than deleting them.
 
 ### Recommended: REST API (`deploy_api.py`)
 
@@ -96,7 +96,7 @@ python deploy_api.py                    # uses the credential saved by Git Crede
 GITHUB_TOKEN=ghp_xxx python deploy_api.py   # or pass one explicitly
 ```
 
-It uses `base_tree` so remote-only files are preserved, and caches uploaded blob SHAs so an interrupted run can be resumed. Needs a repo-scoped PAT or a fine-grained token with **Contents: read + write** on `scumicrowave/homepage`. The token is never written to disk or printed.
+It uses `base_tree` so remote-only files are preserved, and caches uploaded blob SHAs so an interrupted run can be resumed. Needs a repo-scoped PAT or a fine-grained token with **Contents: read + write** on `scumicrowave/scumicrowave.github.io`. The token is never written to disk or printed.
 
 ### Alternative: git push (`deploy.sh`)
 
@@ -116,13 +116,13 @@ git config user.email "cjliu@scu.edu.cn"
 git add .
 git commit -m "Rebuild academic homepage with 116 self-hosted PDFs"
 git branch -M main
-git remote add origin https://github.com/scumicrowave/homepage.git
+git remote add origin https://github.com/scumicrowave/scumicrowave.github.io.git
 # first fetch the existing history so the push is not rejected:
 git pull --rebase origin main
 git push -u origin main
 ```
 
-Authenticate with a GitHub personal access token (repo scope) when prompted, or set the remote URL to `https://<USER>:<PAT>@github.com/scumicrowave/homepage.git`. **Never commit the token** into any tracked file. If you explicitly want to discard the old homepage instead of merging, replace the last two lines with `git push -u origin main --force`.
+Authenticate with a GitHub personal access token (repo scope) when prompted, or set the remote URL to `https://<USER>:<PAT>@github.com/scumicrowave/scumicrowave.github.io.git`. **Never commit the token** into any tracked file. If you explicitly want to discard the old homepage instead of merging, replace the last two lines with `git push -u origin main --force`.
 
 If you create a fresh `<USERNAME>.github.io` repo instead, the site appears at `https://<USERNAME>.github.io/`; otherwise use `https://<USERNAME>.github.io/<REPO>/`. On GitHub: **Settings → Pages → Deploy from a branch → `main` / `root` → Save**. Update `profile.site_url` afterwards.
 
@@ -136,7 +136,7 @@ If you create a fresh `<USERNAME>.github.io` repo instead, the site appears at `
 > ICP filing, and now serves both languages from one repo.
 
 The cheapest permanent route is the GitHub Pages repo you already have
-(`scumicrowave/homepage`): custom domains are free, stable and need no ICP filing. Bind one
+(`scumicrowave/scumicrowave.github.io`): custom domains are free, stable and need no ICP filing. Bind one
 domain and both language editions get friendly URLs:
 
 | Site | URL after binding |
@@ -195,7 +195,7 @@ Both editions are set up for indexing. Everything that can be done from this wor
 | `robots.txt` (`Allow: /` + Sitemap directive) | `https://scumicrowave.github.io/robots.txt` |
 | `sitemap.xml` (2 HTML pages + 116 PDFs, hreflang annotations) | `https://scumicrowave.github.io/sitemap.xml` |
 | `sitemap-simple.xml` (same 118 URLs, `<loc>` only — compatibility fallback) | `https://scumicrowave.github.io/sitemap-simple.xml` |
-| `rel=canonical` | English → `/homepage/`, Chinese → `/homepage/zh/` |
+| `rel=canonical` | English → `/`, Chinese → `/zh/` |
 | `hreflang=en` / `zh-Hans` / `x-default` | In both pages **and** in the sitemap |
 | schema.org `Person` JSON-LD with `url`, `inLanguage`, `alternateName` | Both pages |
 | `og:locale`, `description`, visible cross-language links | Both pages |
@@ -225,7 +225,7 @@ pending — each push rebuilds GitHub Pages and can turn a healthy fetch into a 
 
 | Inspected URL | Result |
 |---|---|
-| `/homepage/` (English) | `URL is on Google`, `Page is indexed`, HTTPS OK |
+| `/` (English) | `URL is on Google`, `Page is indexed`, HTTPS OK |
 | Second URL (Chinese edition or the sitemap file) | `URL is not on Google`, `unknown to Google`, `No referring sitemaps detected`, every crawl/indexing field `N/A` |
 
 The second result is **not an error**: all `N/A` crawl fields mean Google has never attempted
@@ -298,7 +298,7 @@ to your Google account):
    `https://scumicrowave.github.io/sitemap-simple.xml` instead (see troubleshooting above).
 3. Optionally **URL Inspection → Request Indexing** for the two homepage URLs
    (quota is limited; the sitemap covers the other 116 PDF URLs).
-4. Inspect `/homepage/zh/` too, and confirm the hreflang cluster is recognised under
+4. Inspect `/zh/` too, and confirm the hreflang cluster is recognised under
    **International Targeting**.
 
 Google's sitemap "ping" endpoint has been retired and the Indexing API only accepts
