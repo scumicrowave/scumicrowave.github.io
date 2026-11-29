@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Generate robots.txt, sitemap.xml and sitemap-simple.xml from publications.json.
+"""Generate robots.txt, sitemap.txt, sitemap.xml and sitemap-simple.xml.
 
-The sitemaps list both language editions plus every self-hosted PDF, so Google
+sitemap.txt is the PRIMARY sitemap: a plain-text list of just the two homepages
+and every year archive (both languages). It is what robots.txt advertises and
+what is submitted in Search Console - deliberately tiny so a picky GSC parser
+can read it. sitemap.xml / sitemap-simple.xml are kept as the full XML variants
+listing every PDF and detail page.
+
+The XML sitemaps list both language editions plus every self-hosted PDF, so Google
 can discover the Chinese page and index the full texts. URLs are percent-encoded
 exactly the way build.py encodes them, and the hreflang cluster is declared with
 xhtml:link annotations (matching the <link rel=alternate> tags in the pages).
-
-sitemap-simple.xml is a strict-minimal fallback with only <loc> elements and no
-extension namespace - useful when a Search Console parser is being difficult.
 
 Usage:
     python seo.py
@@ -60,12 +63,12 @@ def main():
         "User-agent: *\n"
         "Allow: /\n"
         "\n"
-        "Sitemap: %s\n" % (SITE + "sitemap.xml")
+        "Sitemap: %s\n" % (SITE + "sitemap.txt")
     )
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
 
-    # (loc, priority, has_hreflang) - one list drives both sitemaps so they can
-    # never drift apart. Add a URL here and both files pick it up.
+    # (loc, priority, has_hreflang) - one list drives both XML sitemaps so they
+    # can never drift apart. Add a URL here and both files pick it up.
     files = DATA.get("full_pdf_library", [])
     entries = [(EN_URL, "1.0", True), (ZH_URL, "0.9", True)]
 
@@ -79,6 +82,17 @@ def main():
         zh_year = SITE + "zh/years/" + key + ".html"
         entries.append((en_year, "0.7", False))
         entries.append((zh_year, "0.7", False))
+
+    # PRIMARY sitemap: plain text, homepages + year pages only. This is the one
+    # advertised in robots.txt and submitted to Search Console. Generated here
+    # (rather than hand-maintained) so re-running seo.py keeps it in sync and
+    # never reverts robots.txt or leaves a stale copy behind.
+    txt_sitemap = "\n".join(
+        [EN_URL, ZH_URL]
+        + [u for k in year_keys
+           for u in (SITE + "years/" + k + ".html", SITE + "zh/years/" + k + ".html")]
+    ) + "\n"
+    (ROOT / "sitemap.txt").write_text(txt_sitemap, encoding="utf-8")
 
     # One crawlable page per publication (both languages), matching build.py's
     # detail pages under /publications/<year>-<slug>.html and /pub/<year>-<slug>.html.
@@ -144,9 +158,11 @@ def main():
     )
     (ROOT / "sitemap-simple.xml").write_text(simple, encoding="utf-8")
 
-    print("Wrote robots.txt, sitemap.xml, sitemap-simple.xml: "
-          "%d homepages + %d year pages + %d PDFs = %d URLs (base %s)"
-          % (2, len(year_keys) * 2, len(files), len(entries), SITE))
+    print("Wrote robots.txt, sitemap.txt, sitemap.xml, sitemap-simple.xml: "
+          "%d homepages + %d year pages + %d PDFs = %d XML URLs (base %s); "
+          "sitemap.txt has %d URLs"
+          % (2, len(year_keys) * 2, len(files), len(entries), SITE,
+             2 + len(year_keys) * 2))
 
 
 if __name__ == "__main__":
