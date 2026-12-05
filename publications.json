@@ -135,7 +135,8 @@
    "pages": "10101-10111",
    "pdf": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_6js4T4AAAAJ&citation_for_view=_6js4T4AAAAJ:o1lIBirg9D0C",
    "abstract_en": "In dynamic microwave wireless power transfer (MWPT) systems, maintaining beam alignment with a moving target generally requires a complex and costly phased-array front end. To realize a low-cost and compact transmitter while reducing system complexity, this article presents a compact substrate-integrated suspended line (SISL)-based multibeam antenna array. A miniaturized coupler is first developed by exploiting the dual-layer equipotential routing capability of the SISL structure and introducing stepped-impedance stubs, significantly reducing the circuit size while maintaining good performance. By employing a crossover-free topology together with compact phase shifters, the proposed$4\\times 4$Butler matrix achieves low insertion loss and excellent amplitude-phase consistency. The proposed Butler matrix occupies only$0.96~\\lambda ^{2}_{0}$, while maintaining measured amplitude and phase imbalances within ±0.18dB and ±2.72°, respectively. Furthermore, a vertically integrated multibeam antenna system is realized through multilayer PCB stacking, enabling high integration and stable multibeam radiation characteristics. To validate the proposed architecture for dynamic MWPT applications, a switched-beam wireless power transfer (WPT) prototype incorporating a PIN-diode-based RF switching network is implemented. Experimental results demonstrate stable WPT to the moving target with wide-angle beam coverage from −56° to 58°.",
-   "_scholar_uid": "o1lIBirg9D0C"
+   "_scholar_uid": "o1lIBirg9D0C",
+   "local": "papers/2026-SISL-Based-Integrated-Multibeam-Antenna-Array-for-Dynamic-Wireless-Power-Transfer.pdf"
   },
   {
    "year": 2026,
@@ -146,7 +147,8 @@
    "doi": "10.23919/eumc69230.2026.11748153",
    "pdf": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_6js4T4AAAAJ&citation_for_view=_6js4T4AAAAJ:5hVr-bazYhQC",
    "abstract_en": "Wireless power transfer (WPT) technology enables remote power delivery to electronic devices, thereby eliminating the constraints imposed by cables and batteries. However, under ultra-low input power conditions, WPT systems typically produce low DC output power and voltage, which are insufficient to supply IoT nodes directly. To extend the applicability of WPT under ultra-low-power conditions, this paper presents an ultra-low-power, high-voltage rectifier capable of generating a sufficient DC voltage for energy storage at an RF input power of −20 dBm. An energy management circuit subsequently boosts the stored energy to support the node's operation. This paper describes the detailed design procedure and verifies the effectiveness and reliability of the proposed approach. The rectifier delivers a DC output voltage exceeding 0.7 V, which, when stored in a capacitor, is sufficient to drive the energy management circuit and enable intermittent operation of the node.",
-   "_scholar_uid": "5hVr-bazYhQC"
+   "_scholar_uid": "5hVr-bazYhQC",
+   "local": "papers/2026-An-Ultra-Low-Power-Microwave-Rectifier-at-20-dBm-for-Battery-Free-IoT-Nodes.pdf"
   },
   {
    "year": 2026,
@@ -158,7 +160,8 @@
    "doi": "10.1109/tmtt.2026.3732242",
    "pdf": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_6js4T4AAAAJ&citation_for_view=_6js4T4AAAAJ:fxjWHDWETd4C",
    "abstract_en": "To address the complex and diverse electromagnetic environment, characterized by a wide spectral distribution and low power density, this article presents an ultrawideband rectifier design operating under low power conditions. The proposed rectifier employs a novel dual-line harmonic-control (DLHC) structure. With a relatively simple configuration, it not only achieves impedance compression of the diode but also provides flexible and efficient harmonic termination control. Through continuous tuning of harmonic termination conditions, the design significantly extends the rectifier bandwidth while maintaining high efficiency within a compact footprint. This article systematically investigates impedance compression and harmonic termination switching mechanisms and designs an efficient matching network accordingly. At an input power of 0 dBm, the rectifier maintains a measured rectification efficiency of over 50% across the 0.93–2.85-GHz band, corresponding to a 3.06:1 frequency span. The proposed compact and high-efficiency ultrawideband rectifier demonstrates strong potential for applications in ambient energy harvesting and wireless power transfer systems.",
-   "_scholar_uid": "fxjWHDWETd4C"
+   "_scholar_uid": "fxjWHDWETd4C",
+   "local": "papers/2026-Compact-High-Efficiency-Ultrawideband-Rectifier-Using-Dual-Line-Harmonic-Control-Structure-for-Internet-of-Thi.pdf"
   },
   {
    "year": 2026,
@@ -169,7 +172,8 @@
    "doi": "10.1109/apwc69874.2026.11723069",
    "pdf": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_6js4T4AAAAJ&citation_for_view=_6js4T4AAAAJ:Wm_oCAxtFvsC",
    "abstract_en": "A lightweight flexible rectenna with a double-sided integrated structure is presented for compact wireless energy-harvesting nodes. Bent dipole elements are printed on both sides of a flexible substrate and arranged in a crossed layout so that the upper and lower conductors simultaneously realize radiation and impedance tuning. By exploiting interlayer electromagnetic coupling, additional inductive reactance is introduced and the antenna input impedance is brought close to the complex impedance of the SMS-7630 rectifying diode, allowing conjugate matching without an external matching network. A four-element parallel array operating at 2.45 GHz is implemented. A fabricated prototype further shows that a single antenna element weighs only 0.32 g. The proposed configuration provides a compact, lightweight, and low-complexity solution for RF energy harvesting in IoT applications.",
-   "_scholar_uid": "Wm_oCAxtFvsC"
+   "_scholar_uid": "Wm_oCAxtFvsC",
+   "local": "papers/2026-A-Lightweight-Flexible-Dual-Polarized-Rectenna-Array-for-IoT-Energy-Harvesting.pdf"
   },
   {
    "year": 2026,
@@ -181,7 +185,8 @@
    "doi": "10.1109/tmtt.2026.3728438",
    "pdf": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_6js4T4AAAAJ&citation_for_view=_6js4T4AAAAJ:6wxLf8Xk9NMC",
    "abstract_en": "A scalable 24-GHz beam-steered wireless power transfer (WPT) system is presented for spatially distributed low-power Internet of Things (IoT) nodes. The transmitter employs a unilateral phased oscillator chain (POC) architecture to generate programmable multisource phases without using RF phase shifters, enabling modular source scaling with reduced synchronization complexity. The four-source transmitter is integrated with a compact$4\\times 4$substrate-integrated suspended line (SISL) phased array, which achieves a gain of 17.5 dBi. The implemented system achieves an effective isotropic radiated power (EIRP) above 49 dBm at 24 GHz. End-to-end WPT measurements using a receiving and rectifying module demonstrate 1.746 mW DC power delivery at 1 m across a ±44° steering range. In addition, receiver-side scaling and a five-node LED demonstration verify beam-switched multinode wireless powering. These results demonstrate a feasible 24-GHz ISM band WPT solution for dense IoT deployments.",
-   "_scholar_uid": "6wxLf8Xk9NMC"
+   "_scholar_uid": "6wxLf8Xk9NMC",
+   "local": "papers/2026-Scalable-24-GHz-Beam-Steered-Wireless-Power-Transfer-System-With-Multinode-Coverage.pdf"
   },
   {
    "year": 2026,
@@ -204,7 +209,8 @@
    "doi": "10.1109/imws-amp68843.2026.11684160",
    "pdf": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_6js4T4AAAAJ&citation_for_view=_6js4T4AAAAJ:kGcLmzPquewC",
    "abstract_en": "FSS absorbers are inherently periodic electromagnetic structures whose scattering characteristics are governed by the superposition of Floquet modes. When the structural period satisfies specific conditions, higher-order Floquet modes become propagating (i.e., grating lobes) and carrying additional scattering power. This energy is not captured by conventional fundamental-mode S-parameters, which may lead to inaccuracies in conventional absorptivity evaluation based on $\\left|\\boldsymbol{S}_{\\mathbf{1 1}}\\right|$ and $\\left|\\boldsymbol{S}_{\\mathbf{2 1}}\\right|$. In this work, the modal composition of the scattered fields of an FSS absorber is analyzed using Floquet theory. A broadband resistive-sheet FSS absorber is employed as an example to compare reflection characteristics and absorptivity with fundamental-mode-only and full-mode considerations. The results demonstrate that, when higher-order propagating modes are included, the 90% absorption bandwidth shrinks from 6.6 -27.4 GHz to 6.6-20 GHz.",
-   "_scholar_uid": "kGcLmzPquewC"
+   "_scholar_uid": "kGcLmzPquewC",
+   "local": "papers/2026-Absorptivity-Evaluation-of-Broadband-FSS-Absorbers-Considering-Higher-Order-Floquet-Modes.pdf"
   },
   {
    "year": 2026,
@@ -215,7 +221,8 @@
    "doi": "10.1109/csrswtc71154.2026.11669826",
    "pdf": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_6js4T4AAAAJ&citation_for_view=_6js4T4AAAAJ:cdPFcsSjv8YC",
    "abstract_en": "Reverberation chambers are widely used for electromagnetic compatibility testing and multipath environment emulation. In practical measurements, equipment under test, support structures, and absorbing materials may act as dissipative loads and change the statistical field characteristics obtained from empty-chamber calibration. This paper investigates a 3.97m×2.80m×1.91m reverberation chamber using full-wave simulations and measurements. The field-uniformity standard deviation and the probability density function (PDF) of the electric-field amplitude are compared under empty and absorber-loaded conditions. The results show that absorber loading increases chamber loss, degrades field uniformity, and causes the measured PDF to deviate from the ideal Rayleigh distribution. These results provide a reference for chamber calibration and uncertainty evaluation under loaded conditions.",
-   "_scholar_uid": "cdPFcsSjv8YC"
+   "_scholar_uid": "cdPFcsSjv8YC",
+   "local": "papers/2026-Analysis-of-Electromagnetic-Field-Uniformity-and-Probability-Distribution-Characteristics-in-a-Loaded-Reverber.pdf"
   },
   {
    "year": 2026,
@@ -242,7 +249,8 @@
    "doi": "10.1109/iws69027.2026.11674491",
    "pdf": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_6js4T4AAAAJ&citation_for_view=_6js4T4AAAAJ:GoI6KTU-av0C",
    "abstract_en": "To meet the efficiency and power level demands of microwave wireless power transmission (MWPT) systems, this paper presents a 2.45 GHz, 100 W power amplifier (PA) designed using GaN HEMT and harmonic tuning techniques. Optimal impedance regions for high efficiency are identified through load-pull simulations up to the 3rd harmonic. A harmonic control network (HCN), consisting of open-circuit stubs and tuning microstrip lines, is integrated to establish precise harmonic load conditions. Measured results demonstrate that the fabricated PA achieves a peak drain efficiency of 60.1%, a saturated output power of 49.3 dBm, and a gain of 9.9 dB at 2.45 GHz. Within the 2.4-2.5 GHz band, the efficiency consistently exceeds 55%. The design provides a robust high-power solution for long-range wireless power transfer applications.",
-   "_scholar_uid": "GoI6KTU-av0C"
+   "_scholar_uid": "GoI6KTU-av0C",
+   "local": "papers/2026-High-Efficiency-100-W-Harmonic-Tuned-Power-Amplifier-at-2-45-GHz-for-Microwave-Wireless-Power-Transmission.pdf"
   },
   {
    "year": 2026,
@@ -253,7 +261,8 @@
    "doi": "10.1109/iws69027.2026.11674629",
    "pdf": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_6js4T4AAAAJ&citation_for_view=_6js4T4AAAAJ:G84SHqjjzKwC",
    "abstract_en": "A beam-steerable metasurface shared-aperture antenna operating in the C/K bands is proposed in this paper. The antenna adopts an annular-ring metasurface unit that enables both C-band radiation and frequency selection functions, while a 4×5 series-fed microstrip patch array is designed to realize K-band radiation and beam steering. The proposed antenna operates at 3.8~5.1 GHz and 23.7~24.2 GHz with excellent dual-band impedance matching. A beam scanning range of ±26° is achieved in the YOZ plane for the K band, and the overall size of the antenna is only 4×4×0.7 cm. Combining miniaturization with superior electromagnetic performance, this design provides a valuable reference for the development of multi-band shared-aperture antennas.",
-   "_scholar_uid": "G84SHqjjzKwC"
+   "_scholar_uid": "G84SHqjjzKwC",
+   "local": "papers/2026-Design-of-a-Beam-Steerable-Dual-Band-Metasurface-Shared-Aperture-Antenna.pdf"
   },
   {
    "year": 2026,
@@ -293,7 +302,8 @@
    "venue": "Microwave, 2026",
    "journal": "Microwave",
    "pdf": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=_6js4T4AAAAJ&citation_for_view=_6js4T4AAAAJ:a4Fo21FfJ7AC",
-   "_scholar_uid": "a4Fo21FfJ7AC"
+   "_scholar_uid": "a4Fo21FfJ7AC",
+   "local": "papers/2026-Microwaves-in-Medicine-and-Biology.pdf"
   },
   {
    "year": 2025,
@@ -7520,6 +7530,66 @@
    "title": "Microwave-Induced Thermoacoustic Tomography Through an Adult Human Skull",
    "file": "papers/2019-Microwave-Induced-Thermoacoustic-Tomography-Through-an-Adult-Human-Skull.pdf",
    "year": 2019,
+   "year_source": "publication"
+  },
+  {
+   "title": "SISL-Based Integrated Multibeam Antenna Array for Dynamic Wireless Power Transfer",
+   "file": "papers/2026-SISL-Based-Integrated-Multibeam-Antenna-Array-for-Dynamic-Wireless-Power-Transfer.pdf",
+   "year": 2026,
+   "year_source": "publication"
+  },
+  {
+   "title": "An Ultra-Low-Power Microwave Rectifier at -20 dBm for Battery-Free IoT Nodes",
+   "file": "papers/2026-An-Ultra-Low-Power-Microwave-Rectifier-at-20-dBm-for-Battery-Free-IoT-Nodes.pdf",
+   "year": 2026,
+   "year_source": "publication"
+  },
+  {
+   "title": "Compact, High-Efficiency, Ultrawideband Rectifier Using Dual-Line Harmonic-Control Structure for Internet-of-Things Energy Harvesting",
+   "file": "papers/2026-Compact-High-Efficiency-Ultrawideband-Rectifier-Using-Dual-Line-Harmonic-Control-Structure-for-Internet-of-Thi.pdf",
+   "year": 2026,
+   "year_source": "publication"
+  },
+  {
+   "title": "A Lightweight Flexible Dual-Polarized Rectenna Array for IoT Energy Harvesting",
+   "file": "papers/2026-A-Lightweight-Flexible-Dual-Polarized-Rectenna-Array-for-IoT-Energy-Harvesting.pdf",
+   "year": 2026,
+   "year_source": "publication"
+  },
+  {
+   "title": "Scalable 24-GHz Beam-Steered Wireless Power Transfer System With Multinode Coverage",
+   "file": "papers/2026-Scalable-24-GHz-Beam-Steered-Wireless-Power-Transfer-System-With-Multinode-Coverage.pdf",
+   "year": 2026,
+   "year_source": "publication"
+  },
+  {
+   "title": "Absorptivity Evaluation of Broadband FSS Absorbers Considering Higher-Order Floquet Modes",
+   "file": "papers/2026-Absorptivity-Evaluation-of-Broadband-FSS-Absorbers-Considering-Higher-Order-Floquet-Modes.pdf",
+   "year": 2026,
+   "year_source": "publication"
+  },
+  {
+   "title": "Analysis of Electromagnetic Field Uniformity and Probability Distribution Characteristics in a Loaded Reverberation Chamber",
+   "file": "papers/2026-Analysis-of-Electromagnetic-Field-Uniformity-and-Probability-Distribution-Characteristics-in-a-Loaded-Reverber.pdf",
+   "year": 2026,
+   "year_source": "publication"
+  },
+  {
+   "title": "High-Efficiency 100-W Harmonic-Tuned Power Amplifier at 2.45 GHz for Microwave Wireless Power Transmission",
+   "file": "papers/2026-High-Efficiency-100-W-Harmonic-Tuned-Power-Amplifier-at-2-45-GHz-for-Microwave-Wireless-Power-Transmission.pdf",
+   "year": 2026,
+   "year_source": "publication"
+  },
+  {
+   "title": "Design of a Beam-Steerable Dual-Band Metasurface Shared-Aperture Antenna",
+   "file": "papers/2026-Design-of-a-Beam-Steerable-Dual-Band-Metasurface-Shared-Aperture-Antenna.pdf",
+   "year": 2026,
+   "year_source": "publication"
+  },
+  {
+   "title": "Microwaves in Medicine and Biology",
+   "file": "papers/2026-Microwaves-in-Medicine-and-Biology.pdf",
+   "year": 2026,
    "year_source": "publication"
   }
  ],
