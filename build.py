@@ -96,7 +96,7 @@ I18N = {
         "contact_note": "Prospective students interested in microwave wireless power transmission, rectifiers, or rectennas are welcome to get in touch.",
         "footer_updated": "Last updated",
         "footer_built": "Built as a static site for GitHub Pages.",
-        "alt_version": "中文版 / Chinese",
+        "alt_version": "Chinese version",
         # Single-paper detail page
         "detail_back": "Back to publications",
         "detail_output": "Research output",
@@ -394,7 +394,7 @@ YEAR_TEXT = {
         "h_papers": "Papers published in {year}",
         "h_pdfs": "All {m} full-text PDFs for {year}",
         "back": "Back to homepage",
-        "other_lang": "中文版 / Chinese",
+        "other_lang": "Chinese version",
         "nav": "Browse all years",
         "undated": "Earlier works & undated full texts",
         "undated_short": "Earlier",
@@ -1190,7 +1190,7 @@ def main():
 
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="#about">{esc(P["name"])} <span>{esc(PROFILE["name"] if LANG == "zh" else PROFILE["name_zh"])}</span></a>
+    <a class="brand" href="#about">{esc(P["name"])}<span>{esc(PROFILE["name"]) if LANG == "zh" else ""}</span></a>
     <nav class="topnav" aria-label="{esc(T["side_profiles"])}">
       {nav}
     </nav>
