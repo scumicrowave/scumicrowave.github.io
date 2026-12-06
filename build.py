@@ -1226,9 +1226,6 @@ def main():
     <section id="about" class="card">
       <h2>{esc(T["h_about"])}</h2>
 {render_bio()}
-      <div class="stats">
-{render_stats()}
-      </div>
     </section>
 
     <section id="research" class="card">
@@ -1262,6 +1259,10 @@ def main():
           <button class="chip" data-type="editorial">{esc(T["types"]["editorial"])}</button>
         </div>
         <p class="result-count" id="result-count" aria-live="polite"></p>
+      </div>
+
+      <div class="stats">
+{render_stats()}
       </div>
 
       <div id="publist">
